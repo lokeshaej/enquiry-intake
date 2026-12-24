@@ -1,0 +1,56 @@
+# Admin-editable settings (spec: thresholds, limits, reminder timings, mailbox list editable without a code release)
+enquiry:
+  year: 2026
+  seq_start: 101            # first enquiry = ENQ-2026-00101
+
+confidence:
+  classify_min: 0.80        # below: review queue
+  bag_type_min: 0.80
+  field_unsure_below: 0.70  # a value read with lower confidence sends the enquiry to review
+  image_max: 0.60           # values read from photos / OCR never get more than this
+
+limits:
+  gsm_min: 40
+  gsm_max: 400
+  max_colours: 6
+  pack_min: 10
+  pack_max: 5000
+  carton_max_kg: 25
+  min_order_qty: 5000       # V09 (configurable)
+  size_min_mm: 80           # V08 machine range (configurable)
+  size_max_mm: 700
+  pallet_max_height_m: 2.4  # V33 container limit
+  max_prompt_chars: 24000
+  max_pages_llm: 20         # long tenders: only the best pages go to the model
+
+ai:
+  bag_type: when_code_unsure   # always | when_code_unsure. 'always' = AI proposes for every item (spec step 7); the free tiers are too small for that
+  cache: true                  # identical model inputs reuse the stored answer: re-running tests costs no quota
+
+security:
+  max_attachment_mb: 25
+  zip_depth: 2
+
+docling:
+  isolate: true             # convert in a separate worker process (crash / hang protection)
+  timeout_s: 180
+
+mail:
+  mailboxes: [sales@paperbags.example]
+  sales_address: sales@paperbags.example
+  sales_cc: []
+  signature: Sales team
+  approval_required: true   # true = clarification mails wait for a person (first weeks)
+  max_rounds: 3
+  reminder_after_working_days: 2
+  close_after_working_days: 5
+  weekend_days: [5, 6]      # Mon=0 ... Sun=6
+  poll_seconds: 90
+  ai_wording_for_english: false   # AI rewrites the mail body only for non-English customers (saves free-tier quota)
+
+sink:
+  kind: file                # file | rest
+  rest_url: ""              # POST target for READY records when kind = rest
+
+coverage_bands: [10, 20, 30, 40, 50, 70, 100]
+features: [handles, Dcut, flap, glue strip, tear tape, tamper tape, window, coatings, inserts]

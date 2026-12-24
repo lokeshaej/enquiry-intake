@@ -1,0 +1,26 @@
+# Model registry and fallback chains. Limits are the FREE-tier numbers from your consoles (verify them!):
+#   Gemini free text models (AI Studio > Rate limit): about 5 RPM, 250K TPM, 20 RPD
+#   Groq free plan (console.groq.com/docs/rate-limits): about 10 RPM, 100 RPD, 8K TPM, 200K TPD
+# Run `enquiry-intake models list` to see the real model ids your keys can use, then edit the ids below.
+# The router skips a model when its limits are used up and moves down the chain. Order = priority.
+models:
+  # Gemini ids come from `enquiry-intake models list` (your key). Older ids (gemini-2.5-*, gemini-2.0-*) return 404 "no longer available to new users".
+  # rpm / tpm / rpd are placeholders from the Rate Limit page of AI Studio: replace them with YOUR numbers for each model.
+  gemini_flash_lite:  {provider: gemini, model: gemini-flash-lite-latest, rpm: 5, tpm: 250000, rpd: 20, max_input_tokens: 200000}
+  gemini_flash:       {provider: gemini, model: gemini-flash-latest,      rpm: 5, tpm: 250000, rpd: 20, max_input_tokens: 200000}
+  gemini_helium:      {provider: gemini, model: gemini-helium,            rpm: 5, tpm: 250000, rpd: 20, max_input_tokens: 200000}
+  gemini_4_hydrogen:  {provider: gemini, model: gemini-4-hydrogen,        rpm: 5, tpm: 250000, rpd: 20, max_input_tokens: 200000}
+  groq_gpt_oss_120b:  {provider: groq,   model: openai/gpt-oss-120b,      rpm: 10, tpm: 8000,  rpd: 100, tpd: 200000, max_input_tokens: 6000}
+  groq_gpt_oss_20b:   {provider: groq,   model: openai/gpt-oss-20b,       rpm: 10, tpm: 8000,  rpd: 100, tpd: 200000, max_input_tokens: 6000}
+
+# Task -> ordered list of models. Gemini models first (primary), Groq only as the last fallback.
+chains:
+  default:  [gemini_flash, gemini_flash_lite, gemini_helium, gemini_4_hydrogen, groq_gpt_oss_120b, groq_gpt_oss_20b]
+  extract:  [gemini_flash, gemini_flash_lite, gemini_helium, gemini_4_hydrogen, groq_gpt_oss_120b]
+  classify: [gemini_flash_lite, gemini_flash, gemini_helium, gemini_4_hydrogen, groq_gpt_oss_20b, groq_gpt_oss_120b]
+
+router:
+  max_wait_seconds: 20      # wait this long for an RPM window to free up before trying the next model
+  cooldown_seconds: 60      # after an HTTP 429 the model is skipped this long
+  max_output_tokens: 3000   # reserved when estimating token use
+  timeout_s: 60

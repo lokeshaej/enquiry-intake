@@ -1,0 +1,19 @@
+# The 17 bag types from the spec. gusset: "yes" | "no" | "optional". handle: none | twisted | flat.
+bag_types:
+  1:  {name: Flat bottom with flap,                gusset: "no",       flap: true,  handle: none}
+  2:  {name: Flat bottom without flap,             gusset: "no",       flap: false, handle: none}
+  3:  {name: Square bottom with flap,              gusset: "yes",      flap: true,  handle: none}
+  4:  {name: Square bottom without flap,           gusset: "yes",      flap: false, handle: none}
+  5:  {name: W-bottom with flap,                   gusset: "yes",      flap: true,  handle: none}
+  6:  {name: W-bottom without flap,                gusset: "yes",      flap: false, handle: none}
+  7:  {name: V-bottom with flap,                   gusset: "yes",      flap: true,  handle: none}
+  8:  {name: Corrugated mailer with flap,          gusset: "no",       flap: true,  handle: none, layers: corrugated}
+  9:  {name: Square bottom with twisted handles,   gusset: "yes",      flap: false, handle: twisted}
+  10: {name: Square bottom with flat handles,      gusset: "yes",      flap: false, handle: flat}
+  11: {name: Foil bag,                             gusset: "yes",      flap: false, handle: none, layers: foil}
+  12: {name: W / flat bottom with twisted handle,  gusset: "yes",      flap: false, handle: twisted}
+  13: {name: Hexagon with flap,                    gusset: "yes",      flap: true,  handle: none}
+  14: {name: Printed roll priced per piece,        gusset: "no",       flap: false, handle: none, order_unit: pieces}
+  15: {name: Printed roll priced per metre,        gusset: "no",       flap: false, handle: none, order_unit: metres}
+  16: {name: Printed roll priced per kg,           gusset: "no",       flap: false, handle: none, order_unit: kg}
+  17: {name: M-folder (corrugated folding mailer), gusset: optional,   flap: true,  handle: none, layers: 3-ply corrugated}

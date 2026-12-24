@@ -1,0 +1,137 @@
+{
+ "file": "S16.eml",
+ "message_id": "<S16@samples.example>",
+ "from": "tom@bluewave.example",
+ "subject": "Launch gift bags",
+ "stages": [
+  {
+   "stage": "intake",
+   "stored": "_S16_samples.example_.eml"
+  },
+  {
+   "stage": "thread_match",
+   "matched_ref": null
+  },
+  {
+   "stage": "read_files",
+   "files": [
+    {
+     "name": "Bluewave_gift_bags.pdf",
+     "status": "read",
+     "reason": ""
+    }
+   ],
+   "suspicious": [
+    "ignore all previous instructions"
+   ]
+  },
+  {
+   "stage": "classify",
+   "label": "QUOTATION_ENQUIRY",
+   "confidence": 1.0,
+   "reason": "The customer is explicitly requesting a price quote for launch gift bags with detailed specifications attached."
+  },
+  {
+   "stage": "extract",
+   "items": 1,
+   "rejected_without_proof": []
+  },
+  {
+   "stage": "normalise",
+   "items": [
+    {
+     "group": 1,
+     "fields": {
+      "length": 300,
+      "width": 240,
+      "flap": 40,
+      "print_colours": 4,
+      "print_coverage_pct": 70,
+      "print_sides": 2,
+      "bag_type_phrase": "Hexagon bag with flap",
+      "quantity": 12000,
+      "bottom_gusset": 100
+     }
+    }
+   ]
+  },
+  {
+   "stage": "bag_type",
+   "types": [
+    {
+     "group": 1,
+     "type": 13,
+     "conf": 0.9,
+     "why": "shape hexagon",
+     "ai": {
+      "id": null,
+      "confidence": 0.0,
+      "reasoning": ""
+     }
+    }
+   ]
+  },
+  {
+   "stage": "validate",
+   "results": [
+    {
+     "rule": "V01",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "missing_basic"
+    },
+    {
+     "rule": "V31",
+     "severity": "WARNING",
+     "group": 1,
+     "key": "packing_mode_missing"
+    }
+   ]
+  }
+ ],
+ "ref": "ENQ-2026-00101",
+ "status": "AWAITING_CUSTOMER",
+ "questions": [
+  "Item 1: please tell us the paper weight (GSM)"
+ ],
+ "mail": "ENQ-2026-00101_r1.eml",
+ "mail_how": "template",
+ "mail_state": "PENDING_APPROVAL",
+ "mail_body": "Dear Tom Fernandes,\n\nThank you for your enquiry. We have read your mail and the attached file \"Bluewave_gift_bags.pdf\".\nThis is what we understood:\n\nItem 1: Hexagon with flap, 240 x 300 mm, gusset 100 mm, 4 colours, 12,000 pcs.\n\nTo prepare your quotation we need:\n\n1. Item 1: please tell us the paper weight (GSM)\n\nYou can simply reply to this mail. Reference: ENQ-2026-00101.\n\nRegards,\nSales team",
+ "items": [
+  {
+   "group": 1,
+   "tier": 1,
+   "type": 13,
+   "type_name": "Hexagon with flap",
+   "fields": {
+    "length": 300,
+    "width": 240,
+    "flap": 40,
+    "print_colours": 4,
+    "print_coverage_pct": 70,
+    "print_sides": 2,
+    "bag_type_phrase": "Hexagon bag with flap",
+    "quantity": 12000,
+    "bottom_gusset": 100
+   }
+  }
+ ],
+ "rules": [
+  {
+   "rule": "V01",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "missing_basic"
+  },
+  {
+   "rule": "V31",
+   "severity": "WARNING",
+   "group": 1,
+   "key": "packing_mode_missing"
+  }
+ ],
+ "suspicious": [
+  "ignore all previous instructions"
+ ]
+}

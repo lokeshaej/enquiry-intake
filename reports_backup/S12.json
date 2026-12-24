@@ -1,0 +1,61 @@
+{
+ "file": "S12.eml",
+ "message_id": "<S12@samples.example>",
+ "from": "deepak.joshi@novapharma.example",
+ "subject": "RFQ - medicine bags (confidential)",
+ "stages": [
+  {
+   "stage": "intake",
+   "stored": "_S12_samples.example_.eml"
+  },
+  {
+   "stage": "thread_match",
+   "matched_ref": null
+  },
+  {
+   "stage": "read_files",
+   "files": [
+    {
+     "name": "Nova_RFQ_protected.pdf",
+     "status": "unreadable",
+     "reason": "password protected"
+    }
+   ],
+   "suspicious": []
+  },
+  {
+   "stage": "classify",
+   "label": "QUOTATION_ENQUIRY",
+   "confidence": 0.95,
+   "reason": "The email is an RFQ (Request for Quotation) for medicine bags with an attached specification file."
+  },
+  {
+   "stage": "extract",
+   "items": 0,
+   "rejected_without_proof": []
+  },
+  {
+   "stage": "normalise",
+   "items": []
+  },
+  {
+   "stage": "bag_type",
+   "types": []
+  },
+  {
+   "stage": "validate",
+   "results": []
+  }
+ ],
+ "ref": "ENQ-2026-00102",
+ "status": "AWAITING_CUSTOMER",
+ "questions": [
+  "The file \"Nova_RFQ_protected.pdf\" could not be opened (password protected). Please send it again without a password"
+ ],
+ "mail": "ENQ-2026-00102_r1.eml",
+ "mail_how": "template",
+ "mail_state": "PENDING_APPROVAL",
+ "mail_body": "Dear Deepak Joshi,\n\nThank you for your enquiry. We have read your mail and the attached file \"Nova_RFQ_protected.pdf\".\n\nTo prepare your quotation we need:\n\n1. The file \"Nova_RFQ_protected.pdf\" could not be opened (password protected). Please send it again without a password\n\nYou can simply reply to this mail. Reference: ENQ-2026-00102.\n\nRegards,\nSales team",
+ "items": [],
+ "rules": []
+}

@@ -1,0 +1,275 @@
+{
+ "file": "S06.eml",
+ "message_id": "<S06@samples.example>",
+ "from": "suresh.annapoorna@mail.example",
+ "subject": "bags",
+ "stages": [
+  {
+   "stage": "intake",
+   "stored": "_S06_samples.example_.eml"
+  },
+  {
+   "stage": "thread_match",
+   "matched_ref": null
+  },
+  {
+   "stage": "read_files",
+   "files": [
+    {
+     "name": "IMG_20261201_1412.jpg",
+     "status": "read",
+     "reason": ""
+    }
+   ],
+   "suspicious": []
+  },
+  {
+   "stage": "classify",
+   "label": "QUOTATION_ENQUIRY",
+   "confidence": 1.0,
+   "reason": "The email and its attachment request a price quote and provide specific details for branded paper bags."
+  },
+  {
+   "stage": "extract",
+   "items": 1,
+   "rejected_without_proof": []
+  },
+  {
+   "stage": "normalise",
+   "items": [
+    {
+     "group": 1,
+     "fields": {
+      "flap": 35,
+      "gsm": 60,
+      "paper": "white",
+      "print_colours": 1,
+      "print_sides": 1,
+      "size_unlabelled": "200 x 280",
+      "bag_type_phrase": "flat bag with flap (for takeaway)",
+      "quantity": 25000
+     }
+    },
+    {
+     "group": 1,
+     "fields": {
+      "flap": 35,
+      "gsm": 60,
+      "paper": "white",
+      "print_colours": 1,
+      "print_sides": 1,
+      "size_unlabelled": "200 x 280",
+      "bag_type_phrase": "flat bag with flap (for takeaway)",
+      "quantity": 40000
+     }
+    }
+   ]
+  },
+  {
+   "stage": "bag_type",
+   "types": [
+    {
+     "group": 1,
+     "type": 1,
+     "conf": 0.9,
+     "why": "shape flat",
+     "ai": {
+      "id": null,
+      "confidence": 0.0,
+      "reasoning": ""
+     }
+    },
+    {
+     "group": 1,
+     "type": 1,
+     "conf": 0.9,
+     "why": "shape flat",
+     "ai": {
+      "id": null,
+      "confidence": 0.0,
+      "reasoning": ""
+     }
+    }
+   ]
+  },
+  {
+   "stage": "validate",
+   "results": [
+    {
+     "rule": "U01",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "unit_missing"
+    },
+    {
+     "rule": "U02",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "size_order"
+    },
+    {
+     "rule": "V11",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "conflict"
+    },
+    {
+     "rule": "V22",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "coverage_missing"
+    },
+    {
+     "rule": "V31",
+     "severity": "WARNING",
+     "group": 1,
+     "key": "packing_mode_missing"
+    },
+    {
+     "rule": "U01",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "unit_missing"
+    },
+    {
+     "rule": "U02",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "size_order"
+    },
+    {
+     "rule": "V11",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "conflict"
+    },
+    {
+     "rule": "V22",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "coverage_missing"
+    },
+    {
+     "rule": "V31",
+     "severity": "WARNING",
+     "group": 1,
+     "key": "packing_mode_missing"
+    }
+   ]
+  }
+ ],
+ "ref": "ENQ-2026-00104",
+ "status": "NEEDS_REVIEW",
+ "unsure": [
+  "item 1: bag_type_phrase",
+  "item 1: flap",
+  "item 1: gsm",
+  "item 1: paper",
+  "item 1: print_colours",
+  "item 1: print_sides",
+  "item 1: quantity",
+  "item 1: size_unlabelled"
+ ],
+ "questions": [
+  "Item 1: is the flap in mm, cm or inches?",
+  "Item 1: in the size \"200 x 280\", which number is the width, which is the length (bag height), and which is the gusset (if any)?",
+  "Item 1: the gsm is given differently: 60 (IMG_20261201_1412.jpg) or 70 (IMG_20261201_1412.jpg). Which is correct?",
+  "Item 1: how much of the bag is printed? (about 10%, 30%, 50% or full coverage)"
+ ],
+ "items": [
+  {
+   "group": 1,
+   "tier": 1,
+   "type": 1,
+   "type_name": "Flat bottom with flap",
+   "fields": {
+    "flap": 35,
+    "gsm": 60,
+    "paper": "white",
+    "print_colours": 1,
+    "print_sides": 1,
+    "size_unlabelled": "200 x 280",
+    "bag_type_phrase": "flat bag with flap (for takeaway)",
+    "quantity": 25000
+   }
+  },
+  {
+   "group": 1,
+   "tier": 2,
+   "type": 1,
+   "type_name": "Flat bottom with flap",
+   "fields": {
+    "flap": 35,
+    "gsm": 60,
+    "paper": "white",
+    "print_colours": 1,
+    "print_sides": 1,
+    "size_unlabelled": "200 x 280",
+    "bag_type_phrase": "flat bag with flap (for takeaway)",
+    "quantity": 40000
+   }
+  }
+ ],
+ "rules": [
+  {
+   "rule": "U01",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "unit_missing"
+  },
+  {
+   "rule": "U02",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "size_order"
+  },
+  {
+   "rule": "V11",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "conflict"
+  },
+  {
+   "rule": "V22",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "coverage_missing"
+  },
+  {
+   "rule": "V31",
+   "severity": "WARNING",
+   "group": 1,
+   "key": "packing_mode_missing"
+  },
+  {
+   "rule": "U01",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "unit_missing"
+  },
+  {
+   "rule": "U02",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "size_order"
+  },
+  {
+   "rule": "V11",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "conflict"
+  },
+  {
+   "rule": "V22",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "coverage_missing"
+  },
+  {
+   "rule": "V31",
+   "severity": "WARNING",
+   "group": 1,
+   "key": "packing_mode_missing"
+  }
+ ]
+}

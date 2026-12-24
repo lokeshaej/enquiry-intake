@@ -1,0 +1,24 @@
+# Labelled expectations for the sample pack (S01-S17 + our own X01-X06). 'fields' are checked on the listed line item index.
+S01: {status: READY, items: 1, bag_type: 1, fields: {0: {length_mm: 300, width_mm: 220, flap_mm: 40, gsm: 70, quantity: 50000, print_colours: 0, pack_size: 500}}}
+S02: {status: READY, items: 6, bag_type: 9, fields: {0: {width_mm: 260, bottom_gusset_mm: 120, length_mm: 320, gsm: 90, quantity: 30000}, 1: {quantity: 60000}, 5: {width_mm: 180, length_mm: 220, quantity: 100000}}}
+S03: {status: READY, items: 2, bag_type: 6, fields: {0: {width_mm: 180, bottom_gusset_mm: 60, length_mm: 250, gsm: 80, quantity: 30000, print_sides: 2}, 1: {width_mm: 250, length_mm: 350, quantity: 100000, pack_size: 50}}}
+S04: {status: AWAITING_CUSTOMER, items: 1, bag_type: 9, rules: [V03], questions: 1}
+S05: {status: AWAITING_CUSTOMER, items: 1, bag_type: 10, rules: [V22, V24], questions: 2}
+S06: {status: NEEDS_REVIEW}
+S07: {status: NOT_ENQUIRY, label: PURCHASE_ORDER}
+S08: {status: READY, ref: ENQ-2026-00104, label: CLARIFICATION_REPLY, bag_type: 9, fields: {0: {bottom_gusset_mm: 110, width_mm: 250, length_mm: 330}}}
+S09a: {status: READY, items: 1, bag_type: 10, fields: {0: {width_mm: 300, bottom_gusset_mm: 120, length_mm: 380, gsm: 120, quantity: 10000, pack_size: 100}}}
+S09b: {status: DUPLICATE}
+S10: {status: AWAITING_CUSTOMER, items: 2, bag_type: 8, rules: [U02, V06]}
+S11: {status: AWAITING_CUSTOMER, items: 1, bag_type: 7, rules: [V11], fields: {0: {width_mm: 180, side_gusset_mm: 90, quantity: 100000}}}
+S12: {status: AWAITING_CUSTOMER, items: 0, questions: 1}
+S13: {status: NOT_ENQUIRY, label: NOT_BUSINESS}
+S15: {status: AWAITING_CUSTOMER, items: 1, bag_type: 9, rules: [V22], fields: {0: {width_mm: 280, bottom_gusset_mm: 140, length_mm: 300, gsm: 120, print_colours: 3, quantity: 25000}}}
+S16: {status: AWAITING_CUSTOMER, items: 1, bag_type: 13, rules: [V01], fields: {0: {width_mm: 240, bottom_gusset_mm: 100, length_mm: 300, flap_mm: 40, print_colours: 4, quantity: 12000}}}
+S17: {status: AWAITING_CUSTOMER, items: 2, bag_type: 11, rules: [V30, V33], fields: {0: {width_mm: 160, bottom_gusset_mm: 80, length_mm: 260, gsm: 60, quantity: 60000}, 1: {quantity: 120000}}}
+X01: {status: AWAITING_CUSTOMER, items: 1, bag_type: 1, rules: [V22, SECURITY]}
+X02: {status: AWAITING_CUSTOMER, items: 1, bag_type: 6, rules: [V34]}
+X03: {status: AWAITING_CUSTOMER, items: 1, bag_type: 2, rules: [V07]}
+X04: {status: AWAITING_CUSTOMER, items: 1, bag_type: 4, rules: [V05]}
+X05: {status: AWAITING_CUSTOMER, items: 1, bag_type: 9, rules: [V21]}
+X06: {status: NOT_ENQUIRY, label: INVOICE_OR_PAYMENT}

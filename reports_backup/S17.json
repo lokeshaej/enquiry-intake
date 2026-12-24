@@ -1,0 +1,247 @@
+{
+ "file": "S17.eml",
+ "message_id": "<S17@samples.example>",
+ "from": "lakshmi@keralaharvest.example",
+ "subject": "RFQ: foil bags for dry fruits",
+ "stages": [
+  {
+   "stage": "intake",
+   "stored": "_S17_samples.example_.eml"
+  },
+  {
+   "stage": "thread_match",
+   "matched_ref": null
+  },
+  {
+   "stage": "read_files",
+   "files": [
+    {
+     "name": "KH_foil_bag_RFQ.xlsx",
+     "status": "read",
+     "reason": ""
+    }
+   ],
+   "suspicious": []
+  },
+  {
+   "stage": "classify",
+   "label": "QUOTATION_ENQUIRY",
+   "confidence": 1.0,
+   "reason": "The email requests a price quote and includes detailed specifications in the attached file for foil bags."
+  },
+  {
+   "stage": "extract",
+   "items": 1,
+   "rejected_without_proof": []
+  },
+  {
+   "stage": "normalise",
+   "items": [
+    {
+     "group": 1,
+     "fields": {
+      "length": 260,
+      "width": 160,
+      "gsm": 60,
+      "paper": "bleached kraft",
+      "print_colours": 4,
+      "print_coverage_pct": 100,
+      "print_sides": 1,
+      "varnish": "Matte",
+      "layers": "paper + aluminium foil laminate",
+      "packing_mode": "carton",
+      "pack_size": 8000,
+      "pallet": "Euro pallet, max height 2.6 m, 4 straps, stretch film",
+      "bag_type_phrase": "Foil bag (paper + aluminium foil laminate",
+      "quantity": 60000,
+      "bottom_gusset": 80
+     }
+    },
+    {
+     "group": 1,
+     "fields": {
+      "length": 260,
+      "width": 160,
+      "gsm": 60,
+      "paper": "bleached kraft",
+      "print_colours": 4,
+      "print_coverage_pct": 100,
+      "print_sides": 1,
+      "varnish": "Matte",
+      "layers": "paper + aluminium foil laminate",
+      "packing_mode": "carton",
+      "pack_size": 8000,
+      "pallet": "Euro pallet, max height 2.6 m, 4 straps, stretch film",
+      "bag_type_phrase": "Foil bag (paper + aluminium foil laminate",
+      "quantity": 120000,
+      "bottom_gusset": 80
+     }
+    }
+   ]
+  },
+  {
+   "stage": "bag_type",
+   "types": [
+    {
+     "group": 1,
+     "type": 11,
+     "conf": 0.9,
+     "why": "shape foil",
+     "ai": {
+      "id": null,
+      "confidence": 0.0,
+      "reasoning": ""
+     }
+    },
+    {
+     "group": 1,
+     "type": 11,
+     "conf": 0.9,
+     "why": "shape foil",
+     "ai": {
+      "id": null,
+      "confidence": 0.0,
+      "reasoning": ""
+     }
+    }
+   ]
+  },
+  {
+   "stage": "validate",
+   "results": [
+    {
+     "rule": "V30",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "pack_range"
+    },
+    {
+     "rule": "V32",
+     "severity": "WARNING",
+     "group": 1,
+     "key": "heavy_carton"
+    },
+    {
+     "rule": "V33",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "pallet_height"
+    },
+    {
+     "rule": "V30",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "pack_range"
+    },
+    {
+     "rule": "V32",
+     "severity": "WARNING",
+     "group": 1,
+     "key": "heavy_carton"
+    },
+    {
+     "rule": "V33",
+     "severity": "BLOCKING",
+     "group": 1,
+     "key": "pallet_height"
+    }
+   ]
+  }
+ ],
+ "ref": "ENQ-2026-00103",
+ "status": "AWAITING_CUSTOMER",
+ "questions": [
+  "Item 1: 8000 pieces per carton is outside 10 to 5,000. Please confirm the pack size",
+  "Item 1: the pallet height of 2.6 m is above our 2.4 m limit. Please confirm the pallet details"
+ ],
+ "mail": "ENQ-2026-00103_r1.eml",
+ "mail_how": "template",
+ "mail_state": "PENDING_APPROVAL",
+ "mail_body": "Dear Lakshmi Menon,\n\nThank you for your enquiry. We have read your mail and the attached file \"KH_foil_bag_RFQ.xlsx\".\nThis is what we understood:\n\nItem 1: Foil bag, 160 x 260 mm, gusset 80 mm, 60 GSM bleached kraft, 4 colours, 60,000 and 120,000 pcs.\n\nTo prepare your quotation we need:\n\n1. Item 1: 8000 pieces per carton is outside 10 to 5,000. Please confirm the pack size\n2. Item 1: the pallet height of 2.6 m is above our 2.4 m limit. Please confirm the pallet details\n\nYou can simply reply to this mail. Reference: ENQ-2026-00103.\n\nRegards,\nSales team",
+ "items": [
+  {
+   "group": 1,
+   "tier": 1,
+   "type": 11,
+   "type_name": "Foil bag",
+   "fields": {
+    "length": 260,
+    "width": 160,
+    "gsm": 60,
+    "paper": "bleached kraft",
+    "print_colours": 4,
+    "print_coverage_pct": 100,
+    "print_sides": 1,
+    "varnish": "Matte",
+    "layers": "paper + aluminium foil laminate",
+    "packing_mode": "carton",
+    "pack_size": 8000,
+    "pallet": "Euro pallet, max height 2.6 m, 4 straps, stretch film",
+    "bag_type_phrase": "Foil bag (paper + aluminium foil laminate",
+    "quantity": 60000,
+    "bottom_gusset": 80
+   }
+  },
+  {
+   "group": 1,
+   "tier": 2,
+   "type": 11,
+   "type_name": "Foil bag",
+   "fields": {
+    "length": 260,
+    "width": 160,
+    "gsm": 60,
+    "paper": "bleached kraft",
+    "print_colours": 4,
+    "print_coverage_pct": 100,
+    "print_sides": 1,
+    "varnish": "Matte",
+    "layers": "paper + aluminium foil laminate",
+    "packing_mode": "carton",
+    "pack_size": 8000,
+    "pallet": "Euro pallet, max height 2.6 m, 4 straps, stretch film",
+    "bag_type_phrase": "Foil bag (paper + aluminium foil laminate",
+    "quantity": 120000,
+    "bottom_gusset": 80
+   }
+  }
+ ],
+ "rules": [
+  {
+   "rule": "V30",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "pack_range"
+  },
+  {
+   "rule": "V32",
+   "severity": "WARNING",
+   "group": 1,
+   "key": "heavy_carton"
+  },
+  {
+   "rule": "V33",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "pallet_height"
+  },
+  {
+   "rule": "V30",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "pack_range"
+  },
+  {
+   "rule": "V32",
+   "severity": "WARNING",
+   "group": 1,
+   "key": "heavy_carton"
+  },
+  {
+   "rule": "V33",
+   "severity": "BLOCKING",
+   "group": 1,
+   "key": "pallet_height"
+  }
+ ]
+}

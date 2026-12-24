@@ -1,0 +1,29 @@
+# Rule engine configuration: severity, on/off and limits for every rule in the spec (V01-V34).
+# BLOCKING = ask the customer. WARNING = a person should look, enquiry can go ahead.
+rules:
+  V01: {severity: BLOCKING}   # length, width, GSM, colours, quantity present and > 0
+  V02: {severity: BLOCKING}   # bag type decided (confidence < 0.80 goes to the review queue)
+  V03: {severity: BLOCKING}   # everything the bag type needs is present
+  V04: {severity: BLOCKING}   # customer words contradict the bag type
+  V05: {severity: BLOCKING}   # gusset larger than width (swapped dimensions)
+  V06: {severity: WARNING}    # feature not in the fixed feature list
+  V07: {severity: BLOCKING}   # GSM outside 40-400
+  V08: {severity: WARNING}    # size outside machine range
+  V09: {severity: WARNING}    # quantity below minimum order
+  V10: {severity: INFO}       # duplicate of an open enquiry: handled by the decision stage (links, no new enquiry)
+  V11: {severity: BLOCKING}   # two sources disagree
+  V20: {severity: BLOCKING}   # printing mentioned, colours not stated
+  V21: {severity: BLOCKING}   # more than 6 colours
+  V22: {severity: BLOCKING}   # colours > 0 but no coverage
+  V23: {severity: BLOCKING}   # colours > 0 but sides not stated
+  V24: {severity: BLOCKING}   # named inks differ from number of colours
+  V25: {severity: WARNING, enabled: false}  # artwork colours vs mail: needs image analysis; Docling reads text only
+  V30: {severity: BLOCKING}   # pack size outside 10-5,000
+  V31: {severity: WARNING}    # packing mode missing (NOT assumed: stays empty)
+  V32: {severity: WARNING}    # carton heavier than 25 kg
+  V33: {severity: BLOCKING}   # pallet details conflict
+  V34: {severity: BLOCKING}   # bundle chosen, bundle size missing
+  # extra rules added by this design (not in the spec list), see docs/DESIGN.md
+  U01: {severity: BLOCKING}   # a size was given without a unit
+  U02: {severity: BLOCKING}   # size "A x B x C" without labels
+  U03: {severity: WARNING}    # customer company name missing

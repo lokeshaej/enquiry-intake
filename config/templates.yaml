@@ -1,0 +1,41 @@
+# Clarification mail wording (English). Edit here, no code release needed. {placeholders} are filled by code.
+questions:
+  missing_basic:      "please tell us the {fields}"
+  unit_missing:       "is the {fields} in mm, cm or inches?"
+  size_order:         'in the size "{text}", which number is the width, which is the length (bag height), and which is the gusset (if any)?'
+  type_unknown:       "what type of bag is it? (flat bottom, square bottom, W-bottom, V-bottom, hexagon, corrugated mailer, foil bag, M-folder or printed roll) and does it have a flap or handles?"
+  missing_gusset:     "the gusset (bottom depth) in mm"
+  gusset_kind:        "is the {value} mm gusset a side gusset or a bottom gusset?"
+  missing_required:   "please tell us the {fields}"
+  contradiction:      "you mention {what}, but a {type} does not have that. Which is correct?"
+  swapped:            "the gusset ({gusset} mm) is larger than the width ({width} mm). Please confirm the width and the gusset"
+  gsm_range:          "please confirm the paper weight: {gsm} GSM is outside the usual 40 to 400 GSM"
+  conflict:           "the {field} is given differently: {options}. Which is correct?"
+  colours_missing:    "how many print colours do you need?"
+  too_many_colours:   "please confirm {colours} print colours (we normally print up to 6)"
+  coverage_missing:   "how much of the bag is printed? (about 10%, 30%, 50% or full coverage)"
+  sides_missing:      "printed on how many sides? (1 to 5)"
+  ink_count:          "{n_inks} inks are listed ({inks}) but {colours} colours are mentioned. Which is correct?"
+  pack_range:         "{pack} pieces per carton is outside 10 to 5,000. Please confirm the pack size"
+  bundle_size_missing: "how many bags are in one bundle?"
+  pallet_height:      "the pallet height of {height} m is above our {limit} m limit. Please confirm the pallet details"
+  unreadable_file:    'the file "{name}" could not be opened ({reason}). Please send it again without a password'
+labels:
+  length: "length (bag height) in mm"
+  width: "width in mm"
+  gsm: "paper weight (GSM)"
+  quantity: "quantity in pieces"
+  print_colours: "number of print colours (0 if plain)"
+  flap: "flap size in mm"
+mail:
+  greeting: "Dear {name},"
+  read_one: 'We have read your mail and the attached file "{files}".'
+  read_many: 'We have read your mail and the attached files {files}.'
+  read_none: "We have read your mail."
+  thanks: "Thank you for your enquiry."
+  reminder: "This is a reminder."
+  understood: "This is what we understood:"
+  need: "To prepare your quotation we need:"
+  reply_hint: "You can simply reply to this mail. Reference: {ref}."
+  regards: "Regards,"
+forbidden_words: [price, pricing, discount, "₹", "Rs.", INR, USD, "$", AI, artificial intelligence, language model]

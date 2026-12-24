@@ -1,0 +1,2 @@
+[console_scripts]
+enquiry-intake = enquiry_intake.cli:app

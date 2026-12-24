@@ -1,0 +1,16 @@
+From: Accounts Dept <accounts@greenleafcafe.example>
+To: Sales <sales@paperbags.example>
+Date: Wed, 02 Dec 2026 11:00:00 -0000
+Subject: Payment made against invoice INV-2026-0456
+Message-ID: <S20@samples.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello,
+
+We have transferred Rs. 92,500 against your invoice INV-2026-0456 on 1 Dec 2026.
+UTR number: 4471882930. Please confirm receipt.
+
+Regards,
+Accounts, Greenleaf Cafe
